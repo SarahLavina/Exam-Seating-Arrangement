@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ExamSeat Pro — Smart Exam Seating System</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --bg:#f0f4f8; --surface:#fff; --card2:#f8fafc;
+  --border:#e2e8f0; --border2:#cbd5e1;
+  --navy:#1e3a5f; --blue:#2563eb; --blue-l:#dbeafe;
+  --teal:#0d9488; --teal-l:#ccfbf1;
+  --amber:#d97706; --amber-l:#fef3c7;
+  --rose:#e11d48; --rose-l:#ffe4e6;
+  --violet:#7c3aed; --violet-l:#ede9fe;
+  --green:#16a34a; --green-l:#dcfce7;
+  --text:#0f172a; --text2:#334155; --muted:#64748b;
+  --y1bg:#dbeafe;--y1bd:#93c5fd;--y1tx:#1d4ed8;
+  --y2bg:#f3e8ff;--y2bd:#c084fc;--y2tx:#7e22ce;
+  --y3bg:#ccfbf1;--y3bd:#5eead4;--y3tx:#0f766e;
+  --arrbg:#fff7ed;--arrbd:#fdba74;--arrtx:#c2410c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+/* ── HEADER ── */
+header{background:var(--navy);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#60a5fa,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:17px}
+.logo-name{font-size:1.05rem;font-weight:800;color:#fff}
+.logo-tag{font-size:.6rem;color:#93c5fd;margin-top:1px}
+nav{display:flex;gap:2px}
+.nb{background:none;border:none;color:rgba(255,255,255,.6);padding:7px 13px;border-radius:7px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;transition:all .15s;white-space:nowrap}
+.nb:hover,.nb.active{background:rgba(255,255,255,.15);color:#fff}
+.header-user{display:flex;align-items:center;gap:10px}
+.user-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:.75rem;color:#fff;font-weight:700;cursor:pointer;transition:all .15s}
+.user-badge:hover{background:rgba(255,255,255,.25)}
+/* ── PAGES ── */
+.page{display:none;max-width:1380px;margin:0 auto;padding:2rem}
+.page.active{display:block}
+/* ── BUTTONS ── */
+.btn-primary{background:var(--navy);color:#fff;border:none;padding:10px 26px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;transition:all .18s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.btn-primary:hover{background:#1e40af;transform:translateY(-1px)}
+.btn-blue{background:var(--blue);color:#fff;border:none;padding:10px 26px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;transition:all .18s}
+.btn-blue:hover{background:#1d4ed8;transform:translateY(-1px)}
+.btn-sec{background:var(--surface);border:1px solid var(--border2);color:var(--text2);padding:7px 16px;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.8rem;transition:all .15s}
+.btn-sec:hover{border-color:var(--blue);color:var(--blue)}
+.btn-rose{background:var(--rose);color:#fff;border:none;padding:7px 16px;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.8rem;transition:all .15s}
+.btn-rose:hover{background:#be123c}
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--navy),#1e40af);border-radius:20px;padding:2.5rem;margin-bottom:2rem;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 14px;font-size:.72rem;font-weight:700;margin-bottom:1rem;letter-spacing:.4px}
+.hero h1{font-size:2.4rem;font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:.6rem}
+.hero p{color:rgba(255,255,255,.75);font-size:.9rem;max-width:520px;line-height:1.65;margin-bottom:1.5rem}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-hero{background:#fff;color:var(--navy);border:none;padding:10px 26px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;transition:all .18s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.btn-hero:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.btn-hero-out{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:10px 22px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .18s}
+.btn-hero-out:hover{background:rgba(255,255,255,.22)}
+/* ── STATS ROW ── */
+.stats-row{display:grid;gap:.875rem;margin-bottom:1.75rem}
+.stats-5{grid-template-columns:repeat(5,1fr)}
+.stats-4{grid-template-columns:repeat(4,1fr)}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.stat-n{font-size:2rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--navy)}
+.stat-l{font-size:.72rem;color:var(--muted);margin-top:3px;font-weight:600}
+/* ── SEC HEAD ── */
+.sec{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.sec h2{font-size:1.2rem;font-weight:800;color:var(--navy)}
+/* ── SEM SELECTOR ── */
+.sem-selector{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:1.75rem;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.sem-selector h3{font-size:.88rem;font-weight:700;color:var(--navy);margin-bottom:1rem}
+.sem-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.625rem}
+.sem-btn{border:2px solid var(--border2);background:var(--card2);border-radius:12px;padding:.75rem .5rem;text-align:center;cursor:pointer;transition:all .18s}
+.sem-btn:hover{border-color:var(--blue);background:var(--blue-l)}
+.sem-btn.active{border-color:var(--blue);background:var(--blue-l)}
+.sem-num{font-size:1.1rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--navy)}
+.sem-yr{font-size:.63rem;font-weight:700;color:var(--muted);margin-top:2px}
+.sem-type{font-size:.58rem;padding:2px 6px;border-radius:99px;margin-top:4px;display:inline-block;font-weight:700}
+.sem-btn.active .sem-num,.sem-btn.active .sem-yr{color:var(--blue)}
+/* ── RULES ── */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;margin-bottom:1.75rem}
+.rule{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.2rem;display:flex;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.rule-icon{font-size:1.5rem;flex-shrink:0}
+.rule-title{font-weight:700;font-size:.88rem;color:var(--navy);margin-bottom:4px}
+.rule-desc{font-size:.75rem;color:var(--muted);line-height:1.5}
+/* ── DEPT CARDS ── */
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.875rem;margin-bottom:1.75rem}
+.dept-card{border-radius:14px;padding:1.1rem;border:1px solid}
+/* ── ROOMS GRID ── */
+.rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.875rem}
+.room-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.2rem;cursor:pointer;transition:all .18s;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.room-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.room-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem}
+.room-name{font-weight:800;font-size:.95rem;font-family:'JetBrains Mono',monospace;color:var(--navy)}
+.room-badge{font-size:.65rem;padding:3px 9px;border-radius:99px;font-weight:700;background:var(--blue-l);color:var(--blue);border:1px solid #bfdbfe}
+.fill-bar{height:4px;background:var(--border);border-radius:99px;margin-bottom:.65rem}
+.fill-inner{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.room-meta{font-size:.72rem;color:var(--muted);display:flex;gap:10px;margin-bottom:.5rem;font-weight:600}
+.yr-pills{display:flex;gap:4px;flex-wrap:wrap}
+.yr-pill{font-size:.63rem;padding:2px 8px;border-radius:99px;border:1px solid;font-weight:700}
+/* ── FILTERS ── */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.fb{padding:5px 14px;border-radius:99px;border:1px solid var(--border2);background:var(--surface);color:var(--muted);cursor:pointer;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:700;transition:all .15s}
+.fb:hover,.fb.active{background:var(--blue-l);border-color:#93c5fd;color:var(--blue)}
+/* ── CLASSROOM PANEL ── */
+.cls-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.cls-hd{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.board{background:linear-gradient(135deg,var(--teal),#0f766e);border-radius:10px;height:38px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;letter-spacing:2px;margin-bottom:1.5rem}
+.seats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1rem}
+.seat{border-radius:11px;padding:8px 5px;text-align:center;border:2px solid transparent;cursor:pointer;transition:all .18s;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seat:hover:not(.empty):not(.absent){transform:scale(1.05);box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:2}
+.seat .sno{font-size:.57rem;color:rgba(0,0,0,.38);font-weight:700}
+.seat .sreg{font-size:.6rem;font-weight:800;color:var(--navy);font-family:'JetBrains Mono',monospace}
+.seat .ssub{font-size:.58rem;font-weight:700;color:var(--text2);margin-top:1px}
+.seat .sdept{font-size:.54rem;color:var(--muted)}
+.seat .syb{position:absolute;top:4px;right:4px;font-size:.52rem;padding:1px 5px;border-radius:99px;font-weight:700}
+.seat.empty{background:var(--card2);border-color:var(--border);cursor:default;box-shadow:none}
+.seat.empty:hover{transform:none}
+.seat.absent{opacity:.45;cursor:default}
+.seat.absent::after{content:'ABSENT';position:absolute;inset:0;background:rgba(239,68,68,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:800;color:#dc2626;border:2px solid #fca5a5}
+.seat.highlighted{box-shadow:0 0 0 3px var(--amber),0 4px 16px rgba(0,0,0,.15)!important;transform:scale(1.08)!important;z-index:10}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:.75rem}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);font-weight:600}
+.leg-dot{width:10px;height:10px;border-radius:3px;border:2px solid}
+/* ── SEARCH ── */
+.search-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;margin-bottom:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.search-row{display:flex;gap:10px}
+.s-input{flex:1;background:var(--bg);border:2px solid var(--border);color:var(--text);padding:11px 16px;border-radius:10px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:500;outline:none;transition:border-color .15s}
+.s-input:focus{border-color:var(--blue);background:#fff}
+/* ── RESULT CARD ── */
+.result-card{background:var(--surface);border:2px solid var(--blue);border-radius:16px;padding:1.75rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;box-shadow:0 4px 20px rgba(37,99,235,.1)}
+.res-room{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:800;color:var(--navy);margin-bottom:4px}
+.res-reg{font-size:.8rem;color:var(--muted);margin-bottom:1rem;font-family:'JetBrains Mono',monospace;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.tag{padding:4px 12px;border-radius:99px;font-size:.75rem;font-weight:700;border:1px solid}
+.det-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 16px;font-size:.8rem;padding:1rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-bottom:1rem}
+.det-label{color:var(--muted);font-weight:600;font-size:.7rem}
+.det-val{font-weight:700;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--navy)}
+.res-actions{display:flex;gap:8px;flex-wrap:wrap}
+.act-btn{background:var(--card2);border:1px solid var(--border2);color:var(--text2);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:.78rem;font-family:'Nunito',sans-serif;font-weight:700;transition:all .15s}
+.act-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
+/* ── MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(4px);z-index:300;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:#fff;border:2px solid var(--border);border-radius:20px;padding:2rem;max-width:420px;width:92%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:mIn .22s cubic-bezier(.34,1.56,.64,1)}
+@keyframes mIn{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-title{font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:2px}
+.modal-sub{font-size:.78rem;color:var(--muted);margin-bottom:1.25rem;font-family:'JetBrains Mono',monospace;font-weight:600}
+.modal-qr-wrap{background:#fff;padding:14px;border-radius:14px;display:inline-block;border:2px solid var(--border)}
+.qr-hint{font-size:.65rem;color:var(--muted);margin-top:.6rem;font-weight:600}
+.modal-rows{text-align:left;margin-top:1rem;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.modal-row{display:flex;justify-content:space-between;padding:7px 14px;border-bottom:1px solid var(--border);font-size:.8rem;align-items:center}
+.modal-row:last-child{border-bottom:none}
+.modal-row .ml{color:var(--muted);font-size:.7rem;font-weight:600}
+.modal-row .mv{font-weight:700;font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--navy)}
+.modal-close{margin-top:1.25rem;width:100%;background:var(--bg);border:2px solid var(--border2);color:var(--text2);padding:10px;border-radius:9px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;transition:all .15s}
+.modal-close:hover{border-color:var(--rose);color:var(--rose)}
+/* ── AUTH LOGIN ── */
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg)}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:400px;max-width:94%;box-shadow:0 8px 40px rgba(0,0,0,.1);text-align:center}
+.login-logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#60a5fa,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 1.2rem}
+.login-title{font-size:1.5rem;font-weight:800;color:var(--navy);margin-bottom:.4rem}
+.login-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.75rem}
+.login-tabs{display:flex;background:var(--bg);border-radius:10px;padding:3px;margin-bottom:1.5rem}
+.login-tab{flex:1;padding:7px;border-radius:8px;border:none;background:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:700;color:var(--muted);transition:all .15s}
+.login-tab.active{background:#fff;color:var(--navy);box-shadow:0 1px 6px rgba(0,0,0,.1)}
+.form-group{text-align:left;margin-bottom:1rem}
+.form-label{font-size:.78rem;font-weight:700;color:var(--text2);margin-bottom:.4rem;display:block}
+.form-input{width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);padding:10px 14px;border-radius:9px;font-family:'Nunito',sans-serif;font-size:.88rem;outline:none;transition:border-color .15s}
+.form-input:focus{border-color:var(--blue);background:#fff}
+.form-select{width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);padding:10px 14px;border-radius:9px;font-family:'Nunito',sans-serif;font-size:.88rem;outline:none;cursor:pointer}
+.login-btn{width:100%;background:var(--navy);color:#fff;border:none;padding:12px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;transition:all .18s;margin-top:.5rem}
+.login-btn:hover{background:#1e40af;transform:translateY(-1px)}
+.login-err{background:var(--rose-l);border:1px solid #fca5a5;border-radius:8px;padding:8px 12px;font-size:.78rem;color:var(--rose);font-weight:600;margin-top:.75rem;display:none}
+.login-err.show{display:block}
+.demo-creds{background:var(--blue-l);border:1px solid #bfdbfe;border-radius:10px;padding:.875rem;margin-top:1rem;text-align:left}
+.demo-creds h4{font-size:.75rem;font-weight:800;color:var(--navy);margin-bottom:.5rem}
+.demo-row{display:flex;justify-content:space-between;font-size:.72rem;margin-top:.25rem}
+.demo-label{color:var(--muted);font-weight:600}
+.demo-val{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--navy)}
+/* ── ABSENT MANAGEMENT ── */
+.absent-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:1.75rem;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.absent-panel h3{font-size:.95rem;font-weight:800;color:var(--navy);margin-bottom:1rem}
+.absent-search-row{display:flex;gap:10px;margin-bottom:1rem}
+.absent-list{max-height:260px;overflow-y:auto;border:1px solid var(--border);border-radius:10px}
+.absent-item{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;border-bottom:1px solid var(--border);font-size:.82rem}
+.absent-item:last-child{border-bottom:none}
+.absent-item:hover{background:var(--rose-l)}
+/* ── ROOM CONFIG ── */
+.room-config-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.875rem;margin-bottom:1.75rem}
+.room-config-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.2rem;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.rc-title{font-weight:800;font-size:.92rem;color:var(--navy);margin-bottom:.875rem;font-family:'JetBrains Mono',monospace}
+.rc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;font-size:.8rem}
+.rc-label{color:var(--text2);font-weight:600}
+.rc-input{width:80px;background:var(--bg);border:2px solid var(--border);color:var(--text);padding:5px 10px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;text-align:center;outline:none;transition:border-color .15s}
+.rc-input:focus{border-color:var(--blue)}
+.rc-toggle{display:flex;align-items:center;gap:8px}
+.toggle{position:relative;width:36px;height:20px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:var(--border2);border-radius:99px;transition:.2s}
+.toggle-slider:before{content:'';position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.toggle input:checked+.toggle-slider{background:var(--blue)}
+.toggle input:checked+.toggle-slider:before{transform:translateX(16px)}
+/* ── ANALYSIS CHARTS ── */
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-bottom:1.75rem}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.chart-card h3{font-size:.9rem;font-weight:800;color:var(--navy);margin-bottom:1.25rem}
+.bar-chart{display:flex;flex-direction:column;gap:.6rem}
+.bar-row{display:flex;align-items:center;gap:.75rem;font-size:.78rem}
+.bar-label{width:110px;font-weight:600;color:var(--text2);text-align:right;flex-shrink:0;font-size:.72rem}
+.bar-track{flex:1;height:22px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width .6s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:.65rem;font-weight:800;color:#fff;min-width:30px}
+.bar-val{width:40px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--navy);font-size:.78rem}
+.pie-chart{display:flex;gap:1.5rem;align-items:center}
+.pie-svg{flex-shrink:0}
+.pie-legend{display:flex;flex-direction:column;gap:.6rem}
+.pie-leg-item{display:flex;align-items:center;gap:8px;font-size:.78rem}
+.pie-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.pie-leg-label{color:var(--text2);font-weight:600}
+.pie-leg-val{font-family:'JetBrains Mono',monospace;font-weight:800;color:var(--navy);margin-left:auto}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;margin-bottom:1.75rem}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem;box-shadow:0 1px 4px rgba(0,0,0,.05);position:relative;overflow:hidden}
+.metric-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.metric-card.blue::before{background:var(--blue)}
+.metric-card.teal::before{background:var(--teal)}
+.metric-card.green::before{background:var(--green)}
+.metric-card.amber::before{background:var(--amber)}
+.metric-card.rose::before{background:var(--rose)}
+.metric-card.violet::before{background:var(--violet)}
+.metric-icon{font-size:1.75rem;margin-bottom:.5rem}
+.metric-val{font-size:1.8rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--navy)}
+.metric-label{font-size:.72rem;color:var(--muted);font-weight:600;margin-top:2px}
+/* ── FACULTY TABLE ── */
+.fac-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+table.ft{border-collapse:collapse;width:100%;min-width:600px}
+table.ft th{background:var(--navy);color:#fff;padding:8px 10px;font-size:.72rem;font-weight:700;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+table.ft th:last-child{border-right:none}
+table.ft td{padding:4px 6px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-size:.68rem;text-align:center;vertical-align:middle;height:48px}
+table.ft tr:last-child td{border-bottom:none}
+table.ft td:last-child{border-right:none}
+.fc-reg{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:800;display:block}
+.fc-sub{font-size:.58rem;color:var(--muted);display:block;margin-top:1px}
+.fc-yr{font-size:.56rem;display:inline-block;padding:1px 5px;border-radius:99px;margin-top:2px;font-weight:700;border:1px solid}
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;z-index:400;background:var(--navy);color:#fff;border-radius:11px;padding:11px 20px;font-size:.82rem;font-weight:600;transform:translateY(70px);opacity:0;transition:all .3s;max-width:320px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.toast.show{transform:translateY(0);opacity:1}
+/* ── SEM LEGEND ── */
+.sem-legend{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.2rem;margin-bottom:1.75rem;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.sem-legend h3{font-size:.82rem;font-weight:800;color:var(--navy);margin-bottom:.75rem}
+.sem-leg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.5rem}
+.sem-leg-item{display:flex;align-items:center;gap:8px;font-size:.75rem}
+.sem-leg-dot{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.7rem;flex-shrink:0}
+.sem-leg-code{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.72rem;color:var(--navy);display:block}
+.sem-leg-name{font-size:.66rem;color:var(--muted);display:block}
+/* ── PRINT ── */
+@media print{
+  header,nav,#page-dash,#page-search,#page-absent,#page-config,#page-analysis,
+  .sem-selector,.hero,.filters,.sec,.cls-hd,.legend,
+  #rooms-list,.toast,#fac-filters,.sec button,.btn-sec,.btn-blue,.btn-primary,
+  .btn-rose,.btn-hero,.btn-hero-out,.res-actions,.act-btn,.absent-panel{display:none!important}
+  body{background:#fff;margin:0}
+  #main-app{display:block!important}
+  #page-rooms,#page-faculty{display:block!important;padding:.5rem}
+  .page{padding:0}
+  .cls-panel{box-shadow:none;border:none;padding:.25rem}
+  .board{border-radius:0;margin-bottom:.75rem}
+  .seats-grid{gap:4px}
+  .seat{min-height:60px;border-radius:6px;page-break-inside:avoid}
+  .fac-wrap{box-shadow:none}
+  table.ft th{background:#1e3a5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-header{display:block!important}
+}
+.print-header{display:none;text-align:center;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid #1e3a5f}
+.print-header h2{font-size:1.1rem;font-weight:800;color:#1e3a5f}
+.print-header p{font-size:.8rem;color:#64748b;margin-top:.25rem}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════════════════════ -->
+<div id="login-screen">
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">🎓</div>
+    <div class="login-title">ExamSeat Pro</div>
+    <div class="login-sub">Smart Exam Seating · QR Access · Anti-Copy Algorithm</div>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchTab('admin')">Admin / Faculty</button>
+      <button class="login-tab" onclick="switchTab('student')">Student</button>
+    </div>
+    <!-- ADMIN TAB -->
+    <div id="tab-admin">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="l-user" type="text" placeholder="admin or faculty1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="l-pass" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()" />
+      </div>
+      <button class="login-btn" onclick="doLogin()">Sign In →</button>
+      <div class="login-err" id="login-err">❌ Invalid username or password</div>
+      <div class="demo-creds">
+        <h4>Demo Credentials</h4>
+        <div class="demo-row"><span class="demo-label">Admin</span><span class="demo-val">admin / admin123</span></div>
+        <div class="demo-row"><span class="demo-label">Faculty</span><span class="demo-val">faculty1 / pass123</span></div>
+        <div style="font-size:.65rem;color:var(--muted);margin-top:.6rem;line-height:1.5">
+          <b>Admin:</b> Full access + Generate + Lock seating + Config + Analytics<br>
+          <b>Faculty:</b> Room Seating + Attendance marking (no generate/regenerate)<br>
+          <b>Student:</b> Personal seat card + QR code only
+        </div>
+      </div>
+    </div>
+    <!-- STUDENT TAB -->
+    <div id="tab-student" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Register Number</label>
+        <input class="form-input" id="l-reg" type="text" placeholder="e.g. 22230733001" onkeydown="if(event.key==='Enter')doStudentLogin()" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Exam Session</label>
+        <select class="form-select" id="l-sem">
+          <option value="1">Odd Semester (Sem 1 / 3 / 5)</option>
+          <option value="2">Even Semester (Sem 2 / 4 / 6)</option>
+        </select>
+      </div>
+      <button class="login-btn" onclick="doStudentLogin()">Find My Seat →</button>
+      <div class="login-err" id="student-err">❌ Register number not found. Please check.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════════════════════ -->
+<div id="main-app" style="display:none">
+<header>
+  <div class="logo">
+    <div class="logo-mark">🎓</div>
+    <div>
+      <div class="logo-name">ExamSeat Pro</div>
+      <div class="logo-tag">Anti-Copy Smart Seating · QR Access</div>
+    </div>
+  </div>
+  <nav id="main-nav">
+    <button class="nb active admin-only" onclick="showPage('dash')" id="nb-dash">📊 Dashboard</button>
+    <button class="nb" onclick="showPage('rooms')" id="nb-rooms">🏫 Classrooms</button>
+    <button class="nb" onclick="showPage('search')" id="nb-search">🔍 Find Student Seat</button>
+    <button class="nb faculty-admin" onclick="showPage('faculty')" id="nb-faculty">📋 Room Seating</button>
+    <button class="nb faculty-admin" onclick="showPage('absent')" id="nb-absent">✅ Attendance</button>
+    <button class="nb admin-only" onclick="showPage('config')" id="nb-config">⚙️ Room Config</button>
+    <button class="nb admin-only" onclick="showPage('analysis')" id="nb-analysis">📈 Analytics</button>
+  </nav>
+  <div class="header-user">
+    <span class="user-badge" id="user-display">👤 Admin</span>
+    <button class="user-badge" onclick="doLogout()">Sign Out</button>
+  </div>
+</header>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="page active" id="page-dash">
+  <div class="hero">
+    <div class="hero-badge">⚡ SEMESTER-WISE · QR-BASED · ANTI-COPY · YEAR-MIXED</div>
+    <h1>Exam Seating<br>Arrangement System</h1>
+    <p>All 3 years sit together every exam — 1st, 2nd & 3rd year students fully interleaved per row. Same-paper students never sit adjacent. Arrear students included and tagged.</p>
+    <div class="hero-btns" id="hero-btns-admin">
+      <button class="btn-hero admin-only" onclick="generateSeating()" id="btn-generate">⚡ Generate Seating</button>
+      <button class="btn-hero admin-only" id="btn-lock" onclick="toggleLock()" style="background:var(--amber-l);color:var(--amber)">🔓 Lock Seating</button>
+      <button class="btn-hero-out" onclick="showPage('search')">🔍 Find Student Seat</button>
+    </div>
+  </div>
+  <div class="sem-selector admin-only" id="sem-selector-panel">
+    <h3>📅 Select Exam Session — All 3 years write simultaneously (1st→their sem, 2nd→their sem, 3rd→their sem)</h3>
+    <div class="sem-grid" id="sem-grid"></div>
+  </div>
+  <div class="stats-row stats-5">
+    <div class="stat"><div class="stat-n" id="s-total">—</div><div class="stat-l">Total Students</div></div>
+    <div class="stat"><div class="stat-n" id="s-regular">—</div><div class="stat-l">Regular</div></div>
+    <div class="stat"><div class="stat-n" id="s-arrear">—</div><div class="stat-l">Arrear</div></div>
+    <div class="stat"><div class="stat-n" id="s-absent">0</div><div class="stat-l">Absent</div></div>
+    <div class="stat"><div class="stat-n" id="s-rooms">—</div><div class="stat-l">Classrooms</div></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><div class="rule-icon">🔀</div><div><div class="rule-title">Full Year Mixing Per Row</div><div class="rule-desc">Every row has 1st, 2nd & 3rd year students — guaranteed by a 12-group rotating interleave algorithm</div></div></div>
+    <div class="rule"><div class="rule-icon">🚫</div><div><div class="rule-title">No Same-Paper Adjacent</div><div class="rule-desc">Students writing the exact same subject code are never placed side-by-side in the same row</div></div></div>
+    <div class="rule"><div class="rule-icon">↩</div><div><div class="rule-title">Arrear Integration</div><div class="rule-desc">Arrear students writing older semester papers are placed in the same halls, clearly tagged orange</div></div></div>
+  </div>
+  <div class="sem-legend"><h3>📚 Papers Being Written This Session:</h3><div class="sem-leg-grid" id="sem-legend-grid"></div></div>
+  <div class="sec"><h2>Department Overview</h2></div>
+  <div class="dept-grid" id="dept-grid"></div>
+</div>
+
+<!-- ═══ CLASSROOMS ═══ -->
+<div class="page" id="page-rooms">
+  <div class="sec">
+    <h2>Classrooms — <span id="rooms-label" style="color:var(--blue)">Session</span></h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn-sec admin-only" onclick="generateSeating()">🔄 Regenerate</button>
+    </div>
+  </div>
+  <div class="filters" id="room-filters">
+    <button class="fb active" onclick="filterRooms('all',this)">All Rooms</button>
+    <button class="fb" onclick="filterRooms('1st',this)">1st Year</button>
+    <button class="fb" onclick="filterRooms('2nd',this)">2nd Year</button>
+    <button class="fb" onclick="filterRooms('3rd',this)">3rd Year</button>
+    <button class="fb" onclick="filterRooms('arrear',this)">↩ Arrear</button>
+  </div>
+  <div id="rooms-list"><div class="rooms-grid" id="rooms-grid"></div></div>
+  <div id="room-detail" style="display:none">
+    <div class="cls-panel">
+      <div class="cls-hd">
+        <button class="btn-sec" onclick="closeDetail()">← Back</button>
+        <div style="flex:1">
+          <div style="font-weight:800;font-size:1.1rem;font-family:'JetBrains Mono',monospace;color:var(--navy)" id="d-name"></div>
+          <div style="font-size:.75rem;color:var(--muted);font-weight:600" id="d-meta"></div>
+        </div>
+        <button class="btn-sec" onclick="window.print()">🖨 Print Room</button>
+      </div>
+      <div class="board">▬▬▬▬▬▬▬  BOARD / FRONT  ▬▬▬▬▬▬▬</div>
+      <div class="seats-grid" id="d-seats"></div>
+      <div class="legend" id="d-legend"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FIND MY SEAT ═══ -->
+<div class="page" id="page-search">
+  <div class="sec"><h2>Find Student Seat</h2></div>
+  <div class="search-wrap">
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem;font-weight:600">Enter your Register Number to get your exact room, seat, row, column and QR code</p>
+    <div class="search-row">
+      <input class="s-input" id="s-inp" placeholder="e.g. 22230733001" />
+      <button class="btn-blue" onclick="doSearch()">🔍 Find Student Seat</button>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:6px;flex-wrap:wrap;align-items:center" id="samples"></div>
+  </div>
+  <div id="s-result" style="display:none">
+    <div class="result-card">
+      <div>
+        <div class="res-room" id="r-room"></div>
+        <div class="res-reg" id="r-reg"></div>
+        <div class="tags" id="r-tags"></div>
+        <div class="det-grid" id="r-detail"></div>
+        <div class="res-actions">
+          <button class="act-btn" onclick="viewInRoom()">🗺 View in Classroom</button>
+          <button class="act-btn" onclick="openQRModal(lastReg)">📱 Full QR Code</button>
+          <button class="act-btn" onclick="window.print()">🖨 Print Ticket</button>
+        </div>
+      </div>
+      <div>
+        <div class="modal-qr-wrap" id="r-qr"></div>
+        <div style="text-align:center;font-size:.65rem;color:var(--muted);margin-top:6px;font-weight:600">📱 Scan for full details</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FACULTY VIEW ═══ -->
+<div class="page" id="page-faculty">
+  <div class="sec"><h2>Room Seating View</h2></div>
+  <div class="print-header" id="fac-print-header">
+    <h2>Patrician College of Arts and Science — Exam Seating Chart</h2>
+    <p id="fac-print-meta"></p>
+  </div>
+  <div class="filters" id="fac-filters"></div>
+  <div id="fac-content"></div>
+</div>
+
+<!-- ═══ ATTENDANCE / ABSENT MANAGEMENT ═══ -->
+<div class="page faculty-admin-page" id="page-absent">
+  <div class="sec"><h2>Attendance Management</h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn-sec" onclick="clearAllAbsent()">Clear All</button>
+      <button class="btn-blue" onclick="regenerateWithAbsent()">🔄 Update Seating</button>
+    </div>
+  </div>
+  <div class="stats-row stats-4">
+    <div class="stat"><div class="stat-n" id="ab-total">—</div><div class="stat-l">Total Students</div></div>
+    <div class="stat"><div class="stat-n" id="ab-present" style="color:var(--green)">—</div><div class="stat-l">Present</div></div>
+    <div class="stat"><div class="stat-n" id="ab-absent" style="color:var(--rose)">0</div><div class="stat-l">Absent</div></div>
+    <div class="stat"><div class="stat-n" id="ab-pct" style="color:var(--teal)">100%</div><div class="stat-l">Attendance %</div></div>
+  </div>
+  <div class="absent-panel">
+    <h3>🔍 Mark Student Absent</h3>
+    <div class="absent-search-row">
+      <input class="s-input" id="ab-reg-inp" placeholder="Enter Register Number to mark absent" />
+      <button class="btn-rose" onclick="markAbsent()">Mark Absent</button>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:.75rem">Absent students are shown greyed-out in classrooms. Faculty can regenerate seating to remove absent seats.</p>
+  </div>
+  <div class="absent-panel">
+    <h3>📋 Absent Students List</h3>
+    <div class="absent-list" id="absent-list">
+      <div style="padding:2rem;text-align:center;color:var(--muted);font-size:.85rem;font-weight:600">No absent students marked yet</div>
+    </div>
+  </div>
+  <!-- Per-room attendance -->
+  <div class="sec" style="margin-top:1.5rem"><h2>Room-wise Attendance</h2></div>
+  <div id="room-attendance"></div>
+</div>
+
+<!-- ═══ ROOM CONFIGURATION ═══ -->
+<div class="page admin-only-page" id="page-config">
+  <div class="sec"><h2>Room Capacity Configuration</h2>
+    <button class="btn-blue" onclick="applyRoomConfig()">✅ Apply & Regenerate</button>
+  </div>
+  <div class="card" style="margin-bottom:1.75rem;padding:1.25rem">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Default Seats Per Room</label>
+        <input class="form-input rc-input" id="cfg-capacity" type="number" value="40" min="10" max="60" style="width:100%" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Columns Per Row</label>
+        <input class="form-input rc-input" id="cfg-cols" type="number" value="5" min="3" max="8" style="width:100%" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Max Arrear Students</label>
+        <input class="form-input rc-input" id="cfg-arrear" type="number" value="40" min="0" max="100" style="width:100%" />
+      </div>
+    </div>
+    <p style="font-size:.75rem;color:var(--muted);margin-top:1rem;font-weight:600">⚠ Changing capacity will regenerate all seating arrangements. All current arrangements will be refreshed.</p>
+  </div>
+  <div class="sec"><h2>Individual Room Settings</h2></div>
+  <div class="room-config-grid" id="room-config-grid"></div>
+</div>
+
+<!-- ═══ ANALYSIS DASHBOARD ═══ -->
+<div class="page admin-only-page" id="page-analysis">
+  <div class="sec"><h2>Analysis Dashboard</h2>
+    <button class="btn-sec" onclick="renderAnalysis()">🔄 Refresh</button>
+  </div>
+  <div class="metric-grid" id="metric-grid"></div>
+  <div class="analysis-grid" id="analysis-grid"></div>
+  <div class="sec"><h2>Department × Year Breakdown</h2></div>
+  <div id="dept-breakdown"></div>
+</div>
+<!-- ═══ STUDENT DASHBOARD ═══ -->
+<div class="page" id="page-student">
+  <div style="max-width:600px;margin:0 auto">
+    <div style="background:linear-gradient(135deg,var(--navy),#1e40af);border-radius:20px;padding:2rem;color:#fff;margin-bottom:1.5rem;text-align:center;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.05)"></div>
+      <div style="font-size:2.5rem;margin-bottom:.75rem">🎓</div>
+      <div style="font-size:1.4rem;font-weight:800;margin-bottom:.25rem" id="std-welcome">Welcome</div>
+      <div style="font-size:.85rem;color:rgba(255,255,255,.7);font-family:'JetBrains Mono',monospace" id="std-reg-display"></div>
+    </div>
+    <div id="std-seat-card" style="display:none">
+      <div style="background:#fff;border:2px solid var(--blue);border-radius:20px;padding:2rem;box-shadow:0 4px 20px rgba(37,99,235,.12);margin-bottom:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap">
+          <div style="flex:1">
+            <div style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem">Your Exam Seat</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:800;color:var(--navy);line-height:1" id="std-room-big"></div>
+            <div style="font-size:1rem;font-weight:700;color:var(--blue);margin-top:.2rem" id="std-seat-big"></div>
+            <div style="margin-top:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:.6rem" id="std-info-grid"></div>
+          </div>
+          <div style="flex-shrink:0;text-align:center">
+            <div style="background:var(--bg);padding:12px;border-radius:14px;border:2px solid var(--border);display:inline-block" id="std-qr-wrap"></div>
+            <div style="font-size:.65rem;color:var(--muted);margin-top:.5rem;font-weight:600">📱 Scan for full details</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-blue" style="width:100%;margin-bottom:.75rem" onclick="stdViewInRoom()">🗺 Show My Seat in Classroom</button>
+      <button class="btn-sec" style="width:100%" onclick="openQRModal(currentStudentReg)">📱 Enlarge QR Code</button>
+    </div>
+    <div id="std-not-found" style="display:none;background:var(--rose-l);border:1px solid #fca5a5;border-radius:14px;padding:1.5rem;text-align:center">
+      <div style="font-size:2rem;margin-bottom:.5rem">❌</div>
+      <div style="font-weight:700;color:var(--rose);margin-bottom:.25rem">Seat Not Assigned</div>
+      <div style="font-size:.82rem;color:var(--muted)">Your register number was not found in the current session. Please contact your faculty.</div>
+    </div>
+  </div>
+</div>
+</div><!-- /main-app -->
+
+<!-- ═══ QR MODAL ═══ -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-sub" id="m-sub"></div>
+    <div style="display:flex;justify-content:center;margin:1rem 0">
+      <div class="modal-qr-wrap" id="m-qr"></div>
+    </div>
+    <div class="qr-hint">📱 Scan QR code to view complete seat details</div>
+    <div class="modal-rows" id="m-rows"></div>
+    <button class="modal-close" onclick="closeModal()">✕  Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  CONSTANTS & DATA
+// ═══════════════════════════════════════════════════════════
+const USERS = {
+  admin:   { pass:'admin123', role:'admin',   name:'Administrator' },
+  faculty1:{ pass:'pass123',  role:'faculty', name:'Faculty Member' },
+};
+
+const SEMESTERS = {
+  1:{ year:'1st', label:'Semester 1', short:'Sem 1', papers:{ 'Bsc CS':{code:'CS101',name:'Programming in C'}, 'Bsc CS with DS':{code:'DS101',name:'Python Programming'}, 'Bsc AI':{code:'AI101',name:'Intro to AI'}, 'BCA':{code:'BCA101',name:'C Programming Fundamentals'} }},
+  2:{ year:'1st', label:'Semester 2', short:'Sem 2', papers:{ 'Bsc CS':{code:'CS102',name:'Data Structures'}, 'Bsc CS with DS':{code:'DS102',name:'Statistics for DS'}, 'Bsc AI':{code:'AI102',name:'Logic and Reasoning'}, 'BCA':{code:'BCA102',name:'Digital Electronics'} }},
+  3:{ year:'2nd', label:'Semester 3', short:'Sem 3', papers:{ 'Bsc CS':{code:'CS201',name:'Database Management'}, 'Bsc CS with DS':{code:'DS201',name:'Data Analysis'}, 'Bsc AI':{code:'AI201',name:'Neural Networks'}, 'BCA':{code:'BCA201',name:'Java Programming'} }},
+  4:{ year:'2nd', label:'Semester 4', short:'Sem 4', papers:{ 'Bsc CS':{code:'CS202',name:'Computer Networks'}, 'Bsc CS with DS':{code:'DS202',name:'Big Data Tech'}, 'Bsc AI':{code:'AI202',name:'Computer Vision'}, 'BCA':{code:'BCA202',name:'Web Technologies'} }},
+  5:{ year:'3rd', label:'Semester 5', short:'Sem 5', papers:{ 'Bsc CS':{code:'CS301',name:'Software Engineering'}, 'Bsc CS with DS':{code:'DS301',name:'Machine Learning'}, 'Bsc AI':{code:'AI301',name:'Natural Language Processing'}, 'BCA':{code:'BCA301',name:'Mobile App Development'} }},
+  6:{ year:'3rd', label:'Semester 6', short:'Sem 6', papers:{ 'Bsc CS':{code:'CS302',name:'ML Applications'}, 'Bsc CS with DS':{code:'DS302',name:'Deep Learning'}, 'Bsc AI':{code:'AI302',name:'Robotics & Automation'}, 'BCA':{code:'BCA302',name:'Cloud Computing'} }},
+};
+
+const COURSES   = ['Bsc CS','Bsc CS with DS','Bsc AI','BCA'];
+const DEPT_PFX  = {'Bsc CS':'2223073','Bsc CS with DS':'222309675','Bsc AI':'2223035','BCA':'2223089'};
+const YR_CODE   = {'3rd':'3','2nd':'2','1st':'1'};
+const YR_START  = {'3rd':1,'2nd':51,'1st':101};
+const SEM_COLORS= [
+  {bg:'#dbeafe',bd:'#93c5fd',tx:'#1d4ed8'},
+  {bg:'#f3e8ff',bd:'#c084fc',tx:'#7e22ce'},
+  {bg:'#ccfbf1',bd:'#5eead4',tx:'#0f766e'},
+  {bg:'#fef9c3',bd:'#fde047',tx:'#854d0e'},
+  {bg:'#ffe4e6',bd:'#fca5a5',tx:'#9f1239'},
+  {bg:'#dcfce7',bd:'#86efac',tx:'#166534'},
+];
+const YC = {
+  '1st':{bg:'#dbeafe',bd:'#93c5fd',tx:'#1d4ed8'},
+  '2nd':{bg:'#f3e8ff',bd:'#c084fc',tx:'#7e22ce'},
+  '3rd':{bg:'#ccfbf1',bd:'#5eead4',tx:'#0f766e'},
+};
+
+// ── Build base 600-student dataset ──────────────────────────
+function buildAllStudents() {
+  const all = [];
+  for (const course of COURSES) {
+    const prefix = DEPT_PFX[course];
+    for (const yr of ['3rd','2nd','1st']) {
+      const start = YR_START[yr];
+      for (let i = 0; i < 50; i++) {
+        const reg = `${prefix}${YR_CODE[yr]}${String(start+i).padStart(3,'0')}`;
+        all.push({ reg, course, year: yr });
+      }
+    }
+  }
+  return all;
+}
+const ALL_STUDENTS = buildAllStudents();
+
+// ── App state ──────────────────────────────────────────────
+let currentUser    = null;
+let currentSem     = 5;
+let ROOMS          = [];
+let SMAP           = {};
+let ABSENT_SET     = new Set();
+let ROOM_CAPS      = {};
+let CFG_CAPACITY   = 40;
+let CFG_COLS       = 5;
+let CFG_ARREAR     = 40;
+let SEATING_LOCKED = false;
+let currentStudentReg = null;
+
+// ═══════════════════════════════════════════════════════════
+//  AUTHENTICATION
+// ═══════════════════════════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.login-tab').forEach((t,i) => t.classList.toggle('active', (i===0 && tab==='admin') || (i===1 && tab==='student')));
+  document.getElementById('tab-admin').style.display   = tab==='admin'   ? '' : 'none';
+  document.getElementById('tab-student').style.display = tab==='student' ? '' : 'none';
+  // Reset errors on tab switch
+  document.getElementById('login-err').classList.remove('show');
+  const _se = document.getElementById('student-err'); if(_se){_se.classList.remove('show'); _se.textContent='❌ Register number not found. Please check.';}
+}
+
+function doLogin() {
+  const u = document.getElementById('l-user').value.trim();
+  const p = document.getElementById('l-pass').value;
+  const err = document.getElementById('login-err');
+  if (USERS[u] && USERS[u].pass === p) {
+    currentUser = { ...USERS[u], username: u };
+    err.classList.remove('show');
+    launchApp();
+  } else {
+    err.classList.add('show');
+    document.getElementById('l-pass').value = '';
+  }
+}
+
+function doStudentLogin() {
+  const reg = document.getElementById('l-reg').value.trim();
+  const err = document.getElementById('student-err');
+  if (!reg) { err.classList.add('show'); return; }
+
+  // If seating is locked, load it first so we can validate the reg number
+  const alreadyLoaded = ROOMS.length > 0 && SEATING_LOCKED;
+  if (!alreadyLoaded) loadSeatingFromStorage();
+
+  // If seating is locked, check reg exists before entering app
+  if (SEATING_LOCKED && Object.keys(SMAP).length > 0) {
+    if (!SMAP[reg]) {
+      err.textContent = '❌ Register number not found. Please check and try again.';
+      err.classList.add('show');
+      return;
+    }
+    // Use the sem that was saved when admin locked, not the dropdown
+    currentUser = { role:'student', name: reg, username: reg };
+    err.classList.remove('show');
+    launchApp(true);
+    return;
+  }
+
+  // Seating not locked yet — proceed with dropdown sem choice
+  const sem = parseInt(document.getElementById('l-sem').value);
+  currentUser = { role:'student', name: reg, username: reg };
+  currentSem = sem;
+  err.classList.remove('show');
+  launchApp(true);
+}
+
+function launchApp(studentMode = false) {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('main-app').style.display = 'block';
+  const role = currentUser.role;
+  const roleLabel = role === 'admin' ? '🔑 Admin' : role === 'faculty' ? '👩‍🏫 Faculty' : '🎓 Student';
+  document.getElementById('user-display').textContent = `${roleLabel}: ${currentUser.name}`;
+
+  const isAdmin   = role === 'admin';
+  const isFaculty = role === 'faculty';
+  const isStudent = role === 'student';
+
+  // Show/hide nav buttons by role
+  document.querySelectorAll('.admin-only').forEach(el => {
+    el.style.display = isAdmin ? '' : 'none';
+  });
+  document.querySelectorAll('.faculty-admin').forEach(el => {
+    el.style.display = (isAdmin || isFaculty) ? '' : 'none';
+  });
+  // admin-only pages
+  document.querySelectorAll('.admin-only-page').forEach(el => {
+    el.style.display = isAdmin ? '' : 'none';
+  });
+  // faculty-admin pages
+  document.querySelectorAll('.faculty-admin-page').forEach(el => {
+    el.style.display = (isAdmin || isFaculty) ? '' : 'none';
+  });
+  // Student: hide all nav except classrooms + search
+  if (isStudent) {
+    document.getElementById('main-nav').style.display = 'none';
+  } else {
+    document.getElementById('main-nav').style.display = '';
+  }
+
+  // Load saved seating from localStorage (set when admin locks).
+  // If found, faculty/student see the EXACT same room/seat as admin.
+  // If not found (admin hasn't locked yet), generate fresh.
+  renderSemSelector();
+  const loadedFromStorage = loadSeatingFromStorage();
+  if (loadedFromStorage) {
+    // Restore lock button UI for admin
+    if (currentUser.role === 'admin') {
+      const btn = document.getElementById('btn-lock');
+      const gen = document.getElementById('btn-generate');
+      if (btn) { btn.textContent='🔒 Seating Locked'; btn.style.background='#fef9c3'; btn.style.color='#854d0e'; btn.style.border='2px solid #fde047'; }
+      if (gen) { gen.disabled=true; gen.style.opacity='.4'; }
+      document.querySelectorAll('[onclick="generateSeating()"]').forEach(b=>{b.disabled=true;b.style.opacity='.4';});
+    }
+    renderRoomsGrid(); renderFaculty(); renderSamples();
+    renderRoomConfigGrid(); renderAnalysis(); renderRoomAttendance();
+    updateAbsentStats(); renderSemLegend(); renderDeptGrid();
+  } else {
+    generateSeating();
+  }
+
+  if (isStudent) {
+    // Student goes directly to their personal dashboard
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-student').classList.add('active');
+    loadStudentDashboard(currentUser.username);
+  } else if (isFaculty) {
+    // Faculty lands on Room Seating page
+    showPage('faculty');
+    document.getElementById('nb-rooms').style.display = '';
+    document.getElementById('nb-search').style.display = '';
+    document.getElementById('nb-faculty').style.display = '';
+    document.getElementById('nb-absent').style.display = '';
+  } else {
+    // Admin lands on Dashboard
+    showPage('dash');
+  }
+}
+
+function doLogout() {
+  // Keep ROOMS/SMAP/SEATING_LOCKED intact — they live in localStorage.
+  // Only reset the current user session.
+  currentUser = null; ABSENT_SET = new Set();
+  document.getElementById('main-app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'block';
+  document.getElementById('l-user').value = '';
+  document.getElementById('l-pass').value = '';
+  document.getElementById('l-reg').value  = '';
+  document.getElementById('login-err').classList.remove('show');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  BUILD SESSION STUDENTS
+//  Odd session (sem 1 selected) → 1st:Sem1, 2nd:Sem3, 3rd:Sem5
+//  Even session (sem 2 selected)→ 1st:Sem2, 2nd:Sem4, 3rd:Sem6
+// ═══════════════════════════════════════════════════════════
+function buildSessionStudents(semNum) {
+  const isOdd = semNum % 2 === 1;
+  const yearToSem = isOdd ? {'1st':1,'2nd':3,'3rd':5} : {'1st':2,'2nd':4,'3rd':6};
+  const result = [];
+  for (const s of ALL_STUDENTS) {
+    if (ABSENT_SET.has(s.reg)) continue;   // skip absent students
+    const thisSem = yearToSem[s.year];
+    const paper   = SEMESTERS[thisSem].papers[s.course];
+    result.push({ ...s, subject:paper.code, subjectName:paper.name,
+                  type:'regular', sem:thisSem, semLabel:SEMESTERS[thisSem].short });
+  }
+  // Arrear students (writing paper from 2 sems back)
+  const arrearSem = semNum > 2 ? semNum - 2 : null;
+  if (arrearSem) {
+    const arrInfo = SEMESTERS[arrearSem];
+    const arrPool = shuffle([...ALL_STUDENTS]).slice(0, CFG_ARREAR);
+    for (const s of arrPool) {
+      if (ABSENT_SET.has(s.reg+'A')) continue;
+      const paper = arrInfo.papers[s.course];
+      result.push({ ...s, reg:s.reg+'A', subject:paper.code, subjectName:paper.name,
+                    type:'arrear', sem:arrearSem, semLabel:arrInfo.short, arrearLabel:arrInfo.short+' Arrear' });
+    }
+  }
+  return result;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SEATING ALGORITHM — FIXED YEAR + DEPT INTERLEAVE
+//  Pattern: CS-1st, DS-2nd, AI-3rd, BCA-1st, CS-2nd, DS-3rd,
+//           AI-1st, BCA-2nd, CS-3rd, DS-1st, AI-2nd, BCA-3rd
+//  Result:  every row = 1st+2nd+3rd mixed, all subjects different
+// ═══════════════════════════════════════════════════════════
+function shuffle(a) {
+  a = [...a];
+  for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function generateSeating(forceRegenerate = false) {
+  // If locked and not forced: rebuild data deterministically (same order every time)
+  // so faculty/student can still look up seats after admin locks & logs out.
+  // Only a full reshuffle (random) is blocked when locked.
+  const locked = SEATING_LOCKED && !forceRegenerate;
+  if (SEATING_LOCKED && forceRegenerate) { toast('🔒 Seating is locked. Unlock first to regenerate.'); return; }
+
+  const students = buildSessionStudents(currentSem);
+  const SEATING_COLS = CFG_COLS;
+  const SEATING_CAP  = CFG_CAPACITY;
+
+  // 12-group interleave pattern
+  const PATTERN = [
+    ['Bsc CS','1st'],['Bsc CS with DS','2nd'],['Bsc AI','3rd'],['BCA','1st'],
+    ['Bsc CS','2nd'],['Bsc CS with DS','3rd'],['Bsc AI','1st'],['BCA','2nd'],
+    ['Bsc CS','3rd'],['Bsc CS with DS','1st'],['Bsc AI','2nd'],['BCA','3rd'],
+  ];
+
+  // Build buckets — if locked use deterministic sort, else shuffle randomly
+  const buckets = {};
+  PATTERN.forEach(([d,y]) => { buckets[`${d}||${y}`] = []; });
+  const arrearBucket = [];
+  for (const s of students) {
+    if (s.type==='arrear') { arrearBucket.push({...s}); continue; }
+    const k = `${s.course}||${s.year}`;
+    if (buckets[k]) buckets[k].push({...s});
+  }
+  if (locked) {
+    // Deterministic: sort by register number so order is always the same
+    PATTERN.forEach(([d,y]) => { buckets[`${d}||${y}`].sort((a,b)=>a.reg.localeCompare(b.reg)); });
+    arrearBucket.sort((a,b)=>a.reg.localeCompare(b.reg));
+  } else {
+    PATTERN.forEach(([d,y]) => { buckets[`${d}||${y}`] = shuffle(buckets[`${d}||${y}`]); });
+  }
+
+  // Round-robin merge across 12 groups + 4 arrear sub-groups
+  const allGroups = PATTERN.map(([d,y]) => buckets[`${d}||${y}`]);
+  if (arrearBucket.length > 0) {
+    const ch = Math.ceil(arrearBucket.length / 4);
+    for (let i=0;i<4;i++) {
+      const chunk = locked
+        ? arrearBucket.slice(i*ch,(i+1)*ch)
+        : shuffle(arrearBucket).slice(i*ch,(i+1)*ch);
+      allGroups.push(chunk);
+    }
+  }
+  const pool = [];
+  const ptrs = allGroups.map(()=>0);
+  let going = true;
+  while (going) {
+    going = false;
+    for (let gi=0;gi<allGroups.length;gi++) {
+      if (ptrs[gi]<allGroups[gi].length) { pool.push(allGroups[gi][ptrs[gi]++]); going=true; }
+    }
+  }
+
+  // Place into rooms — check left neighbour for same-subject conflict
+  ROOMS = []; SMAP = {};
+  let rn=1, sp=0;
+  let cur = newRoom(rn, SEATING_CAP);
+  for (let pi=0;pi<pool.length;pi++) {
+    const cap = ROOM_CAPS[cur.name] || SEATING_CAP;
+    if (sp >= cap) { ROOMS.push(cur); rn++; cur=newRoom(rn,SEATING_CAP); sp=0; }
+    let stu = pool[pi];
+    const col = sp % SEATING_COLS;
+    const left = col>0 ? cur.seats[sp-1] : null;
+    if (left && left.subject===stu.subject) {
+      for (let lk=pi+1;lk<Math.min(pi+30,pool.length);lk++) {
+        if (left.subject!==pool[lk].subject) { [pool[pi],pool[lk]]=[pool[lk],pool[pi]]; stu=pool[pi]; break; }
+      }
+    }
+    const entry = {...stu, seatNo:sp+1, room:cur.name, col:SEATING_COLS, row:Math.floor(sp/SEATING_COLS)+1, colPos:(sp%SEATING_COLS)+1};
+    cur.seats[sp]=entry; SMAP[stu.reg]=entry; sp++;
+  }
+  if (sp>0) ROOMS.push(cur);
+
+  // Update stats
+  const reg=students.filter(s=>s.type==='regular').length;
+  const arr=students.filter(s=>s.type==='arrear').length;
+  const statTotal = document.getElementById('s-total');
+  if (statTotal) {
+    statTotal.textContent = students.length;
+    document.getElementById('s-regular').textContent = reg;
+    document.getElementById('s-arrear').textContent  = arr;
+    document.getElementById('s-absent').textContent  = ABSENT_SET.size;
+    document.getElementById('s-rooms').textContent   = ROOMS.length;
+  }
+
+  updateAbsentStats();
+  renderSemLegend();
+  renderDeptGrid();
+  renderRoomsGrid();
+  renderFaculty();
+  renderSamples();
+  renderRoomConfigGrid();
+  renderAnalysis();
+  renderRoomAttendance();
+
+  const isOdd = currentSem%2===1;
+  const lbl = isOdd ? 'Odd Semester Session (Sem 1 + 3 + 5)' : 'Even Semester Session (Sem 2 + 4 + 6)';
+  const rl = document.getElementById('rooms-label');
+  if (rl) rl.textContent = lbl;
+
+  if (!locked) toast(`✅ ${ROOMS.length} rooms · ${reg} regular + ${arr} arrear students · ${ABSENT_SET.size} absent`);
+}
+
+function newRoom(n, cap) { return { name:`Room ${String(n).padStart(2,'0')}`, seats:Array(cap).fill(null) }; }
+
+// ═══════════════════════════════════════════════════════════
+//  SEM SELECTOR
+// ═══════════════════════════════════════════════════════════
+function renderSemSelector() {
+  document.getElementById('sem-grid').innerHTML = [1,2,3,4,5,6].map(n => {
+    const c = SEM_COLORS[n-1];
+    const active = n===currentSem;
+    const isOdd = n%2===1;
+    return `<div class="sem-btn${active?' active':''}" onclick="selectSem(${n})" style="${active?`background:${c.bg};border-color:${c.bd}`:''}">
+      <div class="sem-num" style="${active?`color:${c.tx}`:''}">Sem ${n}</div>
+      <div class="sem-yr" style="${active?`color:${c.tx}`:''}">All 3 Years</div>
+      <div class="sem-type" style="background:${c.bg};color:${c.tx};border:1px solid ${c.bd}">${isOdd?'ODD':'EVEN'}</div>
+    </div>`;
+  }).join('');
+}
+function selectSem(n) {
+  if (SEATING_LOCKED) { toast('🔒 Seating is locked. Unlock first to change session.'); return; }
+  currentSem=n; renderSemSelector(); generateSeating();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SEM LEGEND
+// ═══════════════════════════════════════════════════════════
+function renderSemLegend() {
+  const isOdd = currentSem%2===1;
+  const yearToSem = isOdd ? {'1st':1,'2nd':3,'3rd':5} : {'1st':2,'2nd':4,'3rd':6};
+  let items = [];
+  for (const yr of ['1st','2nd','3rd']) {
+    const s = yearToSem[yr], c = SEM_COLORS[s-1];
+    for (const course of COURSES) {
+      const p = SEMESTERS[s].papers[course];
+      items.push(`<div class="sem-leg-item">
+        <div class="sem-leg-dot" style="background:${c.bg};color:${c.tx};border:2px solid ${c.bd}">${s}</div>
+        <div><span class="sem-leg-code">${p.code} — ${course}</span><span class="sem-leg-name">${p.name} (${yr} Year)</span></div>
+      </div>`);
+    }
+  }
+  const arrSem = currentSem>2 ? currentSem-2 : null;
+  if (arrSem) items.push(`<div class="sem-leg-item">
+    <div class="sem-leg-dot" style="background:var(--arrbg);color:var(--arrtx);border:2px solid var(--arrbd)">↩</div>
+    <div><span class="sem-leg-code">Sem ${arrSem} Arrear papers — all depts</span><span class="sem-leg-name">${CFG_ARREAR} students re-writing failed Sem ${arrSem} paper</span></div>
+  </div>`);
+  document.getElementById('sem-legend-grid').innerHTML = items.join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  DEPT GRID
+// ═══════════════════════════════════════════════════════════
+function renderDeptGrid() {
+  const CC = {'Bsc CS':{bg:'#fef9c3',bd:'#fde047',tx:'#854d0e'},'Bsc CS with DS':{bg:'#ffe4e6',bd:'#fca5a5',tx:'#9f1239'},'Bsc AI':{bg:'#d1fae5',bd:'#6ee7b7',tx:'#065f46'},'BCA':{bg:'#ede9fe',bd:'#c4b5fd',tx:'#4c1d95'}};
+  const session = buildSessionStudents(currentSem);
+  document.getElementById('dept-grid').innerHTML = COURSES.map(c => {
+    const reg = session.filter(s=>s.course===c&&s.type==='regular').length;
+    const arr = session.filter(s=>s.course===c&&s.type==='arrear').length;
+    const col = CC[c];
+    return `<div class="dept-card" style="background:${col.bg};border-color:${col.bd}">
+      <div style="color:${col.tx};font-weight:800;font-size:.88rem;margin-bottom:.5rem">${c}</div>
+      <div style="font-size:1.5rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:${col.tx}">${reg+arr}</div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:3px;font-weight:600">${reg} regular · ${arr} arrear</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SEAT COLOUR
+// ═══════════════════════════════════════════════════════════
+function seatBg(s) {
+  if (s.type==='arrear') return {bg:'var(--arrbg)',bd:'var(--arrbd)',tx:'var(--arrtx)'};
+  return YC[s.year];
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ROOMS GRID
+// ═══════════════════════════════════════════════════════════
+function renderRoomsGrid(filter='all') {
+  document.getElementById('rooms-grid').innerHTML = ROOMS.map((room,i) => {
+    const placed = room.seats.filter(Boolean);
+    const pct = Math.round(placed.length/Math.max(room.seats.length,1)*100);
+    const byYr = {};
+    placed.forEach(s=>{byYr[s.year]=(byYr[s.year]||0)+1;});
+    const arrCount = placed.filter(s=>s.type==='arrear').length;
+    const abCount  = placed.filter(s=>ABSENT_SET.has(s.reg)).length;
+    if (filter==='arrear'&&!arrCount) return '';
+    if (filter==='1st'&&!byYr['1st']) return '';
+    if (filter==='2nd'&&!byYr['2nd']) return '';
+    if (filter==='3rd'&&!byYr['3rd']) return '';
+    const pills = [
+      ...Object.entries(byYr).map(([yr,n])=>`<span class="yr-pill" style="background:${YC[yr].bg};border-color:${YC[yr].bd};color:${YC[yr].tx}">${yr}: ${n}</span>`),
+      arrCount?`<span class="yr-pill" style="background:var(--arrbg);border-color:var(--arrbd);color:var(--arrtx)">↩ ${arrCount}</span>`:'',
+      abCount?`<span class="yr-pill" style="background:var(--rose-l);border-color:#fca5a5;color:var(--rose)">Absent: ${abCount}</span>`:'',
+    ].filter(Boolean).join('');
+    return `<div class="room-card" onclick="openDetail(${i})">
+      <div class="room-hd"><span class="room-name">${room.name}</span><span class="room-badge">${placed.length}/${room.seats.length}</span></div>
+      <div class="fill-bar"><div class="fill-inner" style="width:${pct}%"></div></div>
+      <div class="room-meta"><span>${pct}% filled</span><span>${placed.length} students</span></div>
+      <div class="yr-pills">${pills}</div>
+    </div>`;
+  }).join('');
+}
+function filterRooms(v,b) { document.querySelectorAll('#room-filters .fb').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderRoomsGrid(v); }
+
+// ═══════════════════════════════════════════════════════════
+//  ROOM DETAIL (SEAT GRID)
+// ═══════════════════════════════════════════════════════════
+let currentRoomIdx=-1;
+function openDetail(i) {
+  currentRoomIdx=i; const room=ROOMS[i];
+  document.getElementById('rooms-list').style.display='none';
+  document.getElementById('room-detail').style.display='block';
+  document.getElementById('d-name').textContent=room.name;
+  const placed=room.seats.filter(Boolean).length;
+  const arr=room.seats.filter(s=>s&&s.type==='arrear').length;
+  const abs=room.seats.filter(s=>s&&ABSENT_SET.has(s.reg)).length;
+  document.getElementById('d-meta').textContent=`${placed} students · ${arr} arrear · ${abs} absent · ${CFG_COLS} col × ${Math.ceil(room.seats.length/CFG_COLS)} rows · Click seat for QR`;
+
+  // Dynamically set grid columns based on CFG_COLS
+  const sg = document.getElementById('d-seats');
+  sg.style.gridTemplateColumns = `repeat(${CFG_COLS},1fr)`;
+
+  sg.innerHTML = room.seats.map((s,idx) => {
+    if (!s) return `<div class="seat empty"><span class="sno">S${idx+1}</span></div>`;
+    const c = seatBg(s);
+    const isAbs = ABSENT_SET.has(s.reg);
+    const tag = s.type==='arrear'?'↩':s.year;
+    return `<div class="seat${isAbs?' absent':''}" style="background:${c.bg};border-color:${c.bd}" onclick="${isAbs?'':'openQRModal(\''+s.reg+'\')'}">
+      <span class="syb" style="background:${c.bd};color:${c.tx}">${tag}</span>
+      <span class="sno">S${idx+1}</span>
+      <span class="sreg">${s.reg.slice(-6)}</span>
+      <span class="ssub">${s.subject}</span>
+      <span class="sdept">${s.course.split(' ')[0]}</span>
+    </div>`;
+  }).join('');
+
+  document.getElementById('d-legend').innerHTML=[
+    ...Object.entries(YC).map(([yr,c])=>`<div class="leg-item"><div class="leg-dot" style="background:${c.bg};border-color:${c.bd}"></div><span>${yr} Year</span></div>`),
+    `<div class="leg-item"><div class="leg-dot" style="background:var(--arrbg);border-color:var(--arrbd)"></div><span>Arrear</span></div>`,
+    `<div class="leg-item"><div class="leg-dot" style="background:var(--rose-l);border-color:#fca5a5"></div><span>Absent</span></div>`,
+    `<div class="leg-item"><div class="leg-dot" style="background:var(--card2);border-color:var(--border)"></div><span>Empty</span></div>`,
+  ].join('');
+}
+function closeDetail() { document.getElementById('rooms-list').style.display='block'; document.getElementById('room-detail').style.display='none'; }
+
+// ═══════════════════════════════════════════════════════════
+//  QR MODAL  — single QR per student, generated fresh each time
+// ═══════════════════════════════════════════════════════════
+function qrContent(s) {
+  return `PATRICIAN COLLEGE OF ARTS AND SCIENCE\nEXAM SEATING DETAILS\n---\nRegister No : ${s.reg}\nCourse      : ${s.course}\nYear        : ${s.year} Year\nSemester    : Semester ${s.sem}\nSubject Code: ${s.subject}\nSubject     : ${s.subjectName}\nType        : ${s.type==='arrear'?s.arrearLabel:'Regular'}\n---\nRoom        : ${s.room}\nSeat No     : ${s.seatNo}\nRow         : ${s.row}\nColumn      : ${s.colPos}`;
+}
+
+function openQRModal(reg) {
+  const s=SMAP[reg]; if(!s) return;
+  document.getElementById('m-title').textContent=`${s.room}  —  Seat ${s.seatNo}`;
+  document.getElementById('m-sub').textContent=`Reg: ${s.reg}`;
+
+  // Always clear and regenerate the QR
+  const qDiv=document.getElementById('m-qr');
+  qDiv.innerHTML='';
+  // Small delay ensures DOM is clear before QRCode renders
+  setTimeout(()=>{
+    new QRCode(qDiv,{text:qrContent(s),width:180,height:180,colorDark:'#1e3a5f',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  },30);
+
+  document.getElementById('m-rows').innerHTML=[
+    ['Register No',s.reg],['Course',s.course],['Year',s.year+' Year'],
+    ['Semester','Semester '+s.sem],['Subject Code',s.subject],
+    ['Subject Name',s.subjectName],['Room',s.room],['Seat No','Seat '+s.seatNo],
+    ['Row × Col',`Row ${s.row}  ×  Col ${s.colPos}`],
+    ['Student Type',s.type==='arrear'?s.arrearLabel:'Regular'],
+  ].map(([k,v])=>`<div class="modal-row"><span class="ml">${k}</span><span class="mv">${v}</span></div>`).join('');
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+// ═══════════════════════════════════════════════════════════
+//  SEARCH / FIND MY SEAT
+// ═══════════════════════════════════════════════════════════
+let lastReg=null;
+function doSearch() {
+  const v=document.getElementById('s-inp').value.trim();
+  const s=SMAP[v];
+  if(!s){ toast('❌ Register number not found in current session.'); document.getElementById('s-result').style.display='none'; return; }
+  lastReg=v;
+  const c=seatBg(s);
+  document.getElementById('r-room').textContent=`${s.room}  ·  Seat ${s.seatNo}`;
+  document.getElementById('r-reg').textContent=`Register No: ${s.reg}`;
+  document.getElementById('r-tags').innerHTML=[
+    [`📍 ${s.room}`,'var(--blue)','var(--blue-l)','#bfdbfe'],
+    [`💺 Seat ${s.seatNo}`,'var(--violet)','var(--violet-l)','#ddd6fe'],
+    [`📚 ${s.subject}`,'var(--teal)','var(--teal-l)','#99f6e4'],
+    [`${s.year} Year`,c.tx,c.bg,c.bd],
+    s.type==='arrear'?[`↩ ${s.arrearLabel}`,'var(--arrtx)','var(--arrbg)','var(--arrbd)']:null,
+  ].filter(Boolean).map(([t,cl,bg,bd])=>`<span class="tag" style="color:${cl};background:${bg};border-color:${bd}">${t}</span>`).join('');
+  document.getElementById('r-detail').innerHTML=[
+    ['Register No',s.reg],['Course',s.course],['Year',s.year+' Year'],
+    ['Semester','Semester '+s.sem],['Subject Code',s.subject],['Subject',s.subjectName],
+    ['Room',s.room],['Seat Number','Seat '+s.seatNo],['Row','Row '+s.row],['Column','Column '+s.colPos],
+    ['Student Type',s.type==='arrear'?s.arrearLabel:'Regular'],
+  ].map(([l,v])=>`<div><div class="det-label">${l}</div><div class="det-val">${v}</div></div>`).join('');
+
+  const rqDiv=document.getElementById('r-qr');
+  rqDiv.innerHTML='';
+  setTimeout(()=>{
+    new QRCode(rqDiv,{text:qrContent(s),width:136,height:136,colorDark:'#1e3a5f',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  },30);
+  document.getElementById('s-result').style.display='block';
+}
+
+function viewInRoom() {
+  if(!lastReg) return;
+  const s=SMAP[lastReg];
+  const ri=ROOMS.findIndex(r=>r.name===s.room);
+  if(ri<0) return;
+  showPage('rooms'); openDetail(ri);
+  setTimeout(()=>{
+    const seats=document.querySelectorAll('#d-seats .seat');
+    if(seats[s.seatNo-1]){
+      seats[s.seatNo-1].classList.add('highlighted');
+      seats[s.seatNo-1].scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>seats[s.seatNo-1].classList.remove('highlighted'),3000);
+    }
+  },100);
+}
+// s-inp listener attached after DOM ready (see bottom)
+
+function renderSamples() {
+  const session=buildSessionStudents(currentSem);
+  const picks=session.filter((_,i)=>i%80===0).slice(0,6);
+  document.getElementById('samples').innerHTML=
+    '<span style="font-size:.72rem;color:var(--muted);font-weight:600">Quick try:</span>'+
+    picks.map(s=>`<button class="fb" onclick="document.getElementById('s-inp').value='${s.reg}';doSearch()">${s.reg}${s.type==='arrear'?' ↩':''}</button>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  FACULTY VIEW
+// ═══════════════════════════════════════════════════════════
+function renderFaculty() {
+  const ff=document.getElementById('fac-filters');
+  ff.innerHTML=`<button class="fb active" onclick="facFilter('all',this)">All Rooms</button>`+
+    ROOMS.map(r=>`<button class="fb" onclick="facFilter('${r.name}',this)">${r.name}</button>`).join('');
+  facFilter('all',ff.querySelector('.active'));
+}
+function facFilter(v,b) {
+  document.querySelectorAll('#fac-filters .fb').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  const rooms=v==='all'?ROOMS:ROOMS.filter(r=>r.name===v);
+  const rows_per_room=Math.ceil(CFG_CAPACITY/CFG_COLS);
+  document.getElementById('fac-content').innerHTML=rooms.map(room=>{
+    const placed=room.seats.filter(Boolean).length;
+    const arr=room.seats.filter(s=>s&&s.type==='arrear').length;
+    const abs=room.seats.filter(s=>s&&ABSENT_SET.has(s.reg)).length;
+    let rowsHtml='';
+    const nrows=Math.ceil(room.seats.length/CFG_COLS);
+    for(let r=0;r<nrows;r++){
+      let cells=`<td style="font-size:.68rem;font-weight:700;color:var(--muted);text-align:center;padding:4px 6px;background:var(--bg);border-right:1px solid var(--border);border-bottom:1px solid var(--border)">R${r+1}</td>`;
+      for(let c=0;c<CFG_COLS;c++){
+        const s=room.seats[r*CFG_COLS+c];
+        if(s){
+          const col=seatBg(s);
+          const isAbs=ABSENT_SET.has(s.reg);
+          const tag=s.type==='arrear'?'↩':s.year;
+          cells+=`<td style="background:${isAbs?'var(--rose-l)':col.bg};border-right:1px solid var(--border);border-bottom:1px solid var(--border)">
+            <span class="fc-reg" style="color:${isAbs?'var(--rose)':col.tx}">${s.reg.slice(-7)}${isAbs?' ✗':''}</span>
+            <span class="fc-sub">${s.subject}</span>
+            <span class="fc-yr" style="background:${col.bg};color:${col.tx};border-color:${col.bd}">${tag}</span>
+          </td>`;
+        } else {
+          cells+=`<td style="border-right:1px solid var(--border);border-bottom:1px solid var(--border);color:var(--border2);font-size:.65rem">—</td>`;
+        }
+      }
+      rowsHtml+=`<tr>${cells}</tr>`;
+    }
+    const colHeaders=Array.from({length:CFG_COLS},(_,i)=>`<th>Col ${i+1}</th>`).join('');
+    return `<div style="margin-bottom:2rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+        <h3 style="font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:800;color:var(--navy)">${room.name}</h3>
+        <span style="font-size:.72rem;color:var(--muted);font-weight:600">${placed} students · ${arr} arrear · ${abs} absent</span>
+      </div>
+      <div class="fac-wrap"><table class="ft">
+        <thead><tr><th>Row</th>${colHeaders}</tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table></div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ATTENDANCE / ABSENT MANAGEMENT
+// ═══════════════════════════════════════════════════════════
+function markAbsent() {
+  const reg=document.getElementById('ab-reg-inp').value.trim();
+  if(!reg){ toast('Please enter a register number'); return; }
+  if(!SMAP[reg]){ toast('❌ Register number not found in current session'); return; }
+  if(ABSENT_SET.has(reg)){ toast('⚠ Already marked absent'); return; }
+  ABSENT_SET.add(reg);
+  document.getElementById('ab-reg-inp').value='';
+  updateAbsentStats();
+  renderAbsentList();
+  renderRoomAttendance();
+  document.getElementById('s-absent').textContent=ABSENT_SET.size;
+  toast(`✅ Marked absent: ${reg}`);
+}
+function removeAbsent(reg) {
+  ABSENT_SET.delete(reg);
+  updateAbsentStats();
+  renderAbsentList();
+  renderRoomAttendance();
+  document.getElementById('s-absent').textContent=ABSENT_SET.size;
+  toast(`✅ Removed from absent list: ${reg}`);
+}
+function clearAllAbsent() {
+  ABSENT_SET.clear();
+  updateAbsentStats();
+  renderAbsentList();
+  renderRoomAttendance();
+  document.getElementById('s-absent').textContent=0;
+  toast('✅ Absent list cleared');
+}
+function regenerateWithAbsent() {
+  generateSeating();
+  toast(`🔄 Seating updated — ${ABSENT_SET.size} absent students removed from arrangement`);
+}
+function updateAbsentStats() {
+  // total = currently seated + absent (absent were removed from seating)
+  const seated = ROOMS.reduce((a,r)=>a+r.seats.filter(Boolean).length,0);
+  const absent = ABSENT_SET.size;
+  const total  = seated + absent;
+  const present= seated;
+  const pct    = total>0?Math.round(present/total*100):100;
+  document.getElementById('ab-total').textContent  = total;
+  document.getElementById('ab-present').textContent= present;
+  document.getElementById('ab-absent').textContent = absent;
+  document.getElementById('ab-pct').textContent    = pct+'%';
+}
+function renderAbsentList() {
+  const el=document.getElementById('absent-list');
+  if(ABSENT_SET.size===0){
+    el.innerHTML='<div style="padding:2rem;text-align:center;color:var(--muted);font-size:.85rem;font-weight:600">No absent students marked yet</div>';
+    return;
+  }
+  el.innerHTML=[...ABSENT_SET].map(reg=>{
+    const s=SMAP[reg];
+    return `<div class="absent-item">
+      <div>
+        <div style="font-weight:700;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--navy)">${reg}</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:2px">${s?`${s.course} · ${s.year} Year · ${s.room} Seat ${s.seatNo}`:'Student not in current session'}</div>
+      </div>
+      <button class="btn-rose" style="padding:5px 12px;font-size:.72rem" onclick="removeAbsent('${reg}')">Remove</button>
+    </div>`;
+  }).join('');
+}
+function renderRoomAttendance() {
+  document.getElementById('room-attendance').innerHTML=ROOMS.map(room=>{
+    const placed=room.seats.filter(Boolean);
+    const absent=placed.filter(s=>ABSENT_SET.has(s.reg)).length;
+    const present=placed.length-absent;
+    const pct=placed.length>0?Math.round(present/placed.length*100):100;
+    const barColor=pct>=90?'var(--green)':pct>=75?'var(--amber)':'var(--rose)';
+    return `<div style="display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:.5rem">
+      <div style="font-weight:800;font-family:'JetBrains Mono',monospace;font-size:.88rem;color:var(--navy);width:80px">${room.name}</div>
+      <div style="flex:1;height:10px;background:var(--bg);border-radius:99px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${barColor};border-radius:99px;transition:width .5s"></div>
+      </div>
+      <div style="font-size:.78rem;font-weight:700;color:var(--navy);width:80px;text-align:right">${present}/${placed.length} (${pct}%)</div>
+      <div style="font-size:.72rem;color:var(--rose);font-weight:700;width:70px;text-align:right">${absent} absent</div>
+    </div>`;
+  }).join('');
+}
+// ab-reg-inp listener attached after DOM ready (see bottom)
+
+// ═══════════════════════════════════════════════════════════
+//  ROOM CONFIGURATION
+// ═══════════════════════════════════════════════════════════
+function renderRoomConfigGrid() {
+  document.getElementById('room-config-grid').innerHTML=ROOMS.map(room=>{
+    const cap=ROOM_CAPS[room.name]||CFG_CAPACITY;
+    const placed=room.seats.filter(Boolean).length;
+    return `<div class="room-config-card">
+      <div class="rc-title">${room.name}</div>
+      <div class="rc-row"><span class="rc-label">Students Placed</span><span style="font-weight:800;font-family:'JetBrains Mono',monospace">${placed}</span></div>
+      <div class="rc-row">
+        <span class="rc-label">Seat Capacity</span>
+        <input class="rc-input" type="number" value="${cap}" min="10" max="80"
+          onchange="ROOM_CAPS['${room.name}']=parseInt(this.value)" />
+      </div>
+      <div class="rc-row">
+        <span class="rc-label">Room Active</span>
+        <div class="rc-toggle">
+          <label class="toggle"><input type="checkbox" checked onchange="toggleRoom('${room.name}',this.checked)"><span class="toggle-slider"></span></label>
+          <span style="font-size:.72rem;color:var(--muted);font-weight:600">Active</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function applyRoomConfig() {
+  CFG_CAPACITY = parseInt(document.getElementById('cfg-capacity').value)||40;
+  CFG_COLS     = parseInt(document.getElementById('cfg-cols').value)||5;
+  CFG_ARREAR   = parseInt(document.getElementById('cfg-arrear').value)||40;
+  generateSeating();
+  toast(`✅ Config applied: ${CFG_CAPACITY} seats/room · ${CFG_COLS} cols · ${CFG_ARREAR} max arrear`);
+}
+function toggleRoom(name,active) { toast(`${active?'✅ Enabled':'⏸ Disabled'}: ${name}`); }
+
+// ═══════════════════════════════════════════════════════════
+//  ANALYSIS DASHBOARD
+// ═══════════════════════════════════════════════════════════
+function renderAnalysis() {
+  if(!ROOMS.length) return;
+  const session=buildSessionStudents(currentSem);
+  const total=session.length;
+  const reg=session.filter(s=>s.type==='regular').length;
+  const arr=session.filter(s=>s.type==='arrear').length;
+  const absent=ABSENT_SET.size;
+  const present=total-absent;
+  const pct=total>0?Math.round(present/total*100):100;
+
+  // Metrics
+  document.getElementById('metric-grid').innerHTML=[
+    {icon:'👥',val:total,label:'Total Students',cls:'blue'},
+    {icon:'✅',val:present,label:'Present Students',cls:'green'},
+    {icon:'❌',val:absent,label:'Absent Students',cls:'rose'},
+    {icon:'🏫',val:ROOMS.length,label:'Classrooms Used',cls:'teal'},
+    {icon:'↩',val:arr,label:'Arrear Students',cls:'amber'},
+    {icon:'📊',val:pct+'%',label:'Attendance Rate',cls:'violet'},
+  ].map(m=>`<div class="metric-card ${m.cls}">
+    <div class="metric-icon">${m.icon}</div>
+    <div class="metric-val">${m.val}</div>
+    <div class="metric-label">${m.label}</div>
+  </div>`).join('');
+
+  // Year distribution bar chart
+  const yrData = {'1st':0,'2nd':0,'3rd':0};
+  session.forEach(s=>{if(s.type==='regular')yrData[s.year]++;});
+  const maxYr = Math.max(...Object.values(yrData));
+  const yrBars = Object.entries(yrData).map(([yr,n])=>{
+    const pct=Math.round(n/maxYr*100);
+    const c=YC[yr];
+    return `<div class="bar-row">
+      <div class="bar-label" style="color:${c.tx}">${yr} Year</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c.bd}">${n}</div></div>
+      <div class="bar-val">${n}</div>
+    </div>`;
+  }).join('');
+
+  // Dept distribution bar chart
+  const CC={'Bsc CS':'#fde047','Bsc CS with DS':'#fca5a5','Bsc AI':'#6ee7b7','BCA':'#c4b5fd'};
+  const deptData={};
+  COURSES.forEach(c=>{deptData[c]=session.filter(s=>s.course===c).length;});
+  const maxDept=Math.max(...Object.values(deptData));
+  const deptBars=COURSES.map(c=>{
+    const n=deptData[c]; const pct2=Math.round(n/maxDept*100);
+    return `<div class="bar-row">
+      <div class="bar-label" style="font-size:.64rem">${c.replace('Bsc ','')}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct2}%;background:${CC[c]};color:var(--navy)">${n}</div></div>
+      <div class="bar-val">${n}</div>
+    </div>`;
+  }).join('');
+
+  // Room occupancy pie-like bars
+  const roomOcc=ROOMS.map(r=>({name:r.name,n:r.seats.filter(Boolean).length,cap:r.seats.length}));
+  const avgOcc=Math.round(roomOcc.reduce((a,r)=>a+r.n,0)/roomOcc.length);
+  const roomBars=roomOcc.slice(0,8).map(r=>{
+    const pct3=Math.round(r.n/r.cap*100);
+    return `<div class="bar-row">
+      <div class="bar-label">${r.name}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct3}%;background:linear-gradient(90deg,var(--blue),var(--teal))">${r.n}</div></div>
+      <div class="bar-val">${r.n}</div>
+    </div>`;
+  }).join('');
+
+  // Regular vs Arrear pie (SVG)
+  const total2 = reg+arr;
+  const arrPct = total2>0?arr/total2:0;
+  const regPct = 1-arrPct;
+  const r2=60; const cx=70; const cy=70;
+  function arc(pct,startAngle){
+    if(pct<=0)return'';
+    if(pct>=1)pct=0.9999;
+    const endAngle=startAngle+pct*2*Math.PI;
+    const x1=cx+r2*Math.sin(startAngle); const y1=cy-r2*Math.cos(startAngle);
+    const x2=cx+r2*Math.sin(endAngle);   const y2=cy-r2*Math.cos(endAngle);
+    const la=pct>.5?1:0;
+    return `M${cx},${cy} L${x1},${y1} A${r2},${r2} 0 ${la},1 ${x2},${y2} Z`;
+  }
+  const pieSvg=`<svg class="pie-svg" width="140" height="140" viewBox="0 0 140 140">
+    <path d="${arc(regPct,0)}" fill="#2563eb" opacity=".85"/>
+    <path d="${arc(arrPct,regPct*2*Math.PI)}" fill="#fdba74" opacity=".85"/>
+    <circle cx="${cx}" cy="${cy}" r="30" fill="#fff"/>
+    <text x="${cx}" y="${cy}" text-anchor="middle" dy=".3em" font-size="11" font-weight="800" fill="var(--navy)">${pct}%</text>
+    <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="8" fill="var(--muted)">Present</text>
+  </svg>`;
+
+  document.getElementById('analysis-grid').innerHTML=`
+    <div class="chart-card"><h3>📚 Year Distribution</h3><div class="bar-chart">${yrBars}</div></div>
+    <div class="chart-card"><h3>🏛 Department Distribution</h3><div class="bar-chart">${deptBars}</div></div>
+    <div class="chart-card"><h3>🏫 Room Occupancy (first 8 rooms)</h3><div class="bar-chart">${roomBars}</div><div style="font-size:.72rem;color:var(--muted);margin-top:.75rem;font-weight:600">Average occupancy: ${avgOcc} students/room</div></div>
+    <div class="chart-card"><h3>📊 Attendance Overview</h3>
+      <div class="pie-chart">
+        ${pieSvg}
+        <div class="pie-legend">
+          <div class="pie-leg-item"><div class="pie-dot" style="background:#2563eb"></div><span class="pie-leg-label">Regular</span><span class="pie-leg-val">${reg}</span></div>
+          <div class="pie-leg-item"><div class="pie-dot" style="background:#fdba74"></div><span class="pie-leg-label">Arrear</span><span class="pie-leg-val">${arr}</span></div>
+          <div class="pie-leg-item"><div class="pie-dot" style="background:var(--rose)"></div><span class="pie-leg-label">Absent</span><span class="pie-leg-val">${absent}</span></div>
+          <div class="pie-leg-item"><div class="pie-dot" style="background:var(--green)"></div><span class="pie-leg-label">Present</span><span class="pie-leg-val">${present}</span></div>
+        </div>
+      </div>
+    </div>`;
+
+  // Dept × Year breakdown table
+  document.getElementById('dept-breakdown').innerHTML=`
+    <div class="fac-wrap" style="margin-bottom:1.75rem"><table class="ft">
+      <thead><tr><th>Department</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>Arrear</th><th>Total</th><th>Absent</th></tr></thead>
+      <tbody>${COURSES.map(c=>{
+        const y1=session.filter(s=>s.course===c&&s.year==='1st'&&s.type==='regular').length;
+        const y2=session.filter(s=>s.course===c&&s.year==='2nd'&&s.type==='regular').length;
+        const y3=session.filter(s=>s.course===c&&s.year==='3rd'&&s.type==='regular').length;
+        const ar=session.filter(s=>s.course===c&&s.type==='arrear').length;
+        const ab=[...ABSENT_SET].filter(r=>SMAP[r]&&SMAP[r].course===c).length;
+        const tot=y1+y2+y3+ar;
+        return `<tr>
+          <td style="font-weight:700;text-align:left;padding-left:1rem">${c}</td>
+          <td style="background:var(--y1bg);color:var(--y1tx);font-weight:700">${y1}</td>
+          <td style="background:var(--y2bg);color:var(--y2tx);font-weight:700">${y2}</td>
+          <td style="background:var(--y3bg);color:var(--y3tx);font-weight:700">${y3}</td>
+          <td style="background:var(--arrbg);color:var(--arrtx);font-weight:700">${ar}</td>
+          <td style="font-weight:800;color:var(--navy)">${tot}</td>
+          <td style="color:var(--rose);font-weight:700">${ab}</td>
+        </tr>`;
+      }).join('')}
+      <tr style="background:var(--bg)">
+        <td style="font-weight:800;text-align:left;padding-left:1rem;color:var(--navy)">TOTAL</td>
+        ${['1st','2nd','3rd'].map(yr=>`<td style="font-weight:800;color:var(--navy)">${session.filter(s=>s.year===yr&&s.type==='regular').length}</td>`).join('')}
+        <td style="font-weight:800;color:var(--arrtx)">${arr}</td>
+        <td style="font-weight:800;color:var(--navy)">${total}</td>
+        <td style="font-weight:800;color:var(--rose)">${absent}</td>
+      </tr></tbody>
+    </table></div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  LOCK SEATING
+// ═══════════════════════════════════════════════════════════
+function saveSeatingToStorage() {
+  try {
+    localStorage.setItem('examSeat_ROOMS', JSON.stringify(ROOMS));
+    localStorage.setItem('examSeat_SMAP',  JSON.stringify(SMAP));
+    localStorage.setItem('examSeat_SEM',   String(currentSem));
+    localStorage.setItem('examSeat_LOCKED','true');
+  } catch(e) { console.warn('localStorage save failed', e); }
+}
+
+function loadSeatingFromStorage() {
+  try {
+    const r = localStorage.getItem('examSeat_ROOMS');
+    const s = localStorage.getItem('examSeat_SMAP');
+    const sem = localStorage.getItem('examSeat_SEM');
+    const locked = localStorage.getItem('examSeat_LOCKED');
+    if (r && s && locked === 'true') {
+      ROOMS = JSON.parse(r);
+      SMAP  = JSON.parse(s);
+      if (sem) currentSem = parseInt(sem);
+      SEATING_LOCKED = true;
+      return true; // successfully loaded
+    }
+  } catch(e) { console.warn('localStorage load failed', e); }
+  return false;
+}
+
+function clearSeatingStorage() {
+  try {
+    localStorage.removeItem('examSeat_ROOMS');
+    localStorage.removeItem('examSeat_SMAP');
+    localStorage.removeItem('examSeat_SEM');
+    localStorage.removeItem('examSeat_LOCKED');
+  } catch(e) {}
+}
+
+function toggleLock() {
+  if (!ROOMS.length) { toast('⚠ Please generate seating first'); return; }
+  SEATING_LOCKED = !SEATING_LOCKED;
+  const btn = document.getElementById('btn-lock');
+  const gen = document.getElementById('btn-generate');
+  if (SEATING_LOCKED) {
+    // ✅ Save to localStorage so faculty/student see identical seats
+    saveSeatingToStorage();
+    btn.textContent = '🔒 Seating Locked';
+    btn.style.background = '#fef9c3';
+    btn.style.color = '#854d0e';
+    btn.style.border = '2px solid #fde047';
+    if (gen) gen.disabled = true;
+    if (gen) gen.style.opacity = '.4';
+    document.querySelectorAll('[onclick="generateSeating()"]').forEach(b=>{b.disabled=true;b.style.opacity='.4';});
+    toast('🔒 Seating arrangement is now LOCKED. Students can now view their seats.');
+  } else {
+    // Clear saved seating when unlocked so a fresh generate can happen
+    clearSeatingStorage();
+    btn.textContent = '🔓 Lock Seating';
+    btn.style.background = 'var(--amber-l)';
+    btn.style.color = 'var(--amber)';
+    btn.style.border = '';
+    if (gen) gen.disabled = false;
+    if (gen) gen.style.opacity = '1';
+    document.querySelectorAll('[onclick="generateSeating()"]').forEach(b=>{b.disabled=false;b.style.opacity='1';});
+    toast('🔓 Seating arrangement is UNLOCKED. Admin can regenerate.');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STUDENT DASHBOARD
+// ═══════════════════════════════════════════════════════════
+function loadStudentDashboard(reg) {
+  currentStudentReg = reg;
+  document.getElementById('std-welcome').textContent = `Welcome, Student`;
+  document.getElementById('std-reg-display').textContent = `Register No: ${reg}`;
+  const s = SMAP[reg];
+  if (!s) {
+    document.getElementById('std-seat-card').style.display = 'none';
+    document.getElementById('std-not-found').style.display = 'block';
+    return;
+  }
+  document.getElementById('std-not-found').style.display = 'none';
+  document.getElementById('std-seat-card').style.display = 'block';
+  document.getElementById('std-room-big').textContent = s.room;
+  document.getElementById('std-seat-big').textContent = `Seat ${s.seatNo}  ·  Row ${s.row}  ·  Column ${s.colPos}`;
+  const c = seatBg(s);
+  document.getElementById('std-info-grid').innerHTML = [
+    ['Course', s.course],['Year', s.year+' Year'],
+    ['Semester', 'Semester '+s.sem],['Subject', s.subject],
+    ['Subject Name', s.subjectName],['Type', s.type==='arrear'?s.arrearLabel:'Regular'],
+  ].map(([l,v])=>`<div>
+    <div style="font-size:.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">${l}</div>
+    <div style="font-weight:800;font-size:.8rem;color:var(--navy);margin-top:2px;font-family:'JetBrains Mono',monospace">${v}</div>
+  </div>`).join('');
+  const qDiv = document.getElementById('std-qr-wrap');
+  qDiv.innerHTML = '';
+  setTimeout(()=>{
+    new QRCode(qDiv,{text:qrContent(s),width:130,height:130,colorDark:'#1e3a5f',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  },30);
+}
+
+function stdViewInRoom() {
+  if (!currentStudentReg) return;
+  const s = SMAP[currentStudentReg];
+  if (!s) return;
+  const ri = ROOMS.findIndex(r=>r.name===s.room);
+  if (ri<0) return;
+  // Temporarily show rooms page even for student
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-rooms').classList.add('active');
+  openDetail(ri);
+  setTimeout(()=>{
+    const seats=document.querySelectorAll('#d-seats .seat');
+    if(seats[s.seatNo-1]){
+      seats[s.seatNo-1].classList.add('highlighted');
+      seats[s.seatNo-1].scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>{
+        seats[s.seatNo-1].classList.remove('highlighted');
+        // go back to student dashboard
+        closeDetail();
+        document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+        document.getElementById('page-student').classList.add('active');
+      },3500);
+    }
+  },100);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  const pg = document.getElementById('page-'+id);
+  if (pg) pg.classList.add('active');
+  const nb = document.getElementById('nb-'+id);
+  if (nb) nb.classList.add('active');
+  if (id==='analysis') renderAnalysis();
+  if (id==='absent'){ renderAbsentList(); renderRoomAttendance(); updateAbsentStats(); }
+  if (id==='faculty'){ const meta=document.getElementById('fac-print-meta'); if(meta){const isOdd=currentSem%2===1;meta.textContent=(isOdd?'Odd Semester Session (Sem 1+3+5)':'Even Semester Session (Sem 2+4+6)')+' · '+new Date().toLocaleDateString();} }
+}
+function toast(m){ const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);} }
+
+// ═══════════════════════════════════════════════════════════
+//  INIT — attach listeners after DOM is ready
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  const si = document.getElementById('s-inp');
+  if (si) si.addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
+  const ai = document.getElementById('ab-reg-inp');
+  if (ai) ai.addEventListener('keydown', e=>{ if(e.key==='Enter') markAbsent(); });
+});
+</script>
+</body>
+</html>
